@@ -1,5 +1,5 @@
 GUNDAM ZEONIC FRONT RECOMPILED
-Version RC6 Build 5 (1.0.1-rc6.5), release candidate for 1.0.1
+Version RC6 Build 10 (1.0.1-rc6.10), release candidate for 1.0.1
 =====================================================================
 
 Gundam Zeonic Front Recompiled is a fan-made native Windows port of the PlayStation 2 game "Mobile Suit
@@ -69,8 +69,9 @@ PC-only keys:
   F6 ................. 60 / 30 frames per second
   I .................. frame interpolation on / off
   F7 / F8 ............ draw distance / fog (graphics extras, not original)
-  F10 ................ graphics options (aspect ratio 4:3 / 16:9, resolution,
-                       window / fullscreen, window size, draw distance...)
+  F10 ................ the options: DISPLAY, RANDOMIZER, QUALITY OF LIFE, CHEATS (triangle goes back) (aspect ratio 4:3 / 16:9, resolution,
+                       window / fullscreen, window size, draw distance, HUD SCALE 75-150 %,
+                       FIELD OF VIEW 55-100 degrees, RESET TO DEFAULTS...)
   Alt+Enter .......... fullscreen / window
   Esc ................ quit the game: asks first (KEEP PLAYING / QUIT TO
                        DESKTOP; progress since your last save is lost)
@@ -110,7 +111,7 @@ UPDATES
 
 RANDOMIZER (OPTIONAL, OFF BY DEFAULT)
 ------------------------------------
-Not in the PS2 game. Turn it on in GRAPHICS OPTIONS (F10) -> RANDOMIZER >.
+Not in the PS2 game. Turn it on in OPTIONS (F10) -> RANDOMIZER >.
 The setting takes effect at the next mission's deployment menu. While it is
 on, every main mission of ROUND 1 and ROUND 2 is randomized:
 - YOUR PILOTS: when you reach the deployment menu of a mission, every pilot
@@ -131,13 +132,17 @@ on, every main mission of ROUND 1 and ROUND 2 is randomized:
   GUNTANK never gets a shield (it cannot carry one; this build also takes one
   off at the sortie if you pick it by hand). TEAM SETUP shows the roll; it cannot be changed
   (see LOADOUTS ARE LOCKED). Retrying the same mission
-  keeps your loadouts; the next mission rolls again.
+  keeps your loadouts. With SEED MODE on one seed your pilots keep their
+  loadouts for all of Round 1 and 2; with a new seed every mission the next
+  mission rolls again.
 - THE ENEMY: every enemy squad (mobile suits, tanks, aircraft and
   installations) becomes its own random mobile suit (Zeon or Federation) with
   a random weapon, so two squads of the same tanks can turn into two
   completely different suits. The three units of a squad stay alike. A
   squad that had no melee weapon (tanks, batteries, installations) gets a
-  random one. Plain
+  random one, except a GUNCANNON / GUNCANNON MP, which never has one. Those
+  two are rolled less often (two squads a mission at most). Beam weapons
+  depend on DIFFICULTY (below). Plain
   buildings, your allies and the squads a mission's ending depends on
   (e.g. Agar's squad in Mission 5, the Big Tray in Mission 7) are not changed,
   nor are the tanks and vehicles of Mission 8 (the Dobday rescue: as mobile
@@ -146,7 +151,7 @@ on, every main mission of ROUND 1 and ROUND 2 is randomized:
   over for one that does), so the big missions still load.
 - SEED: everything comes from the seed in randomizer.ini (next to the game,
   created with a new seed the first time the game starts). The same seed always gives the
-  same loadouts and enemies for a given round and mission; change the seed
+  same pilot loadouts, and the same enemies for a given round and mission; change the seed
   (any number) for a new run. randomizer.ini also turns each part on or off:
     enabled = 0             (1 = randomizer on)
     seed = 123456
@@ -156,15 +161,18 @@ on, every main mission of ROUND 1 and ROUND 2 is randomized:
                             from half of it up to it)
     enemies = 1             enemy_weapons = 1
   zf_view reads the file when it starts: restart the game after a change.
-- IN-GAME SETTINGS: GRAPHICS OPTIONS (F10, or Back + Start, or OPTIONS in the
+- IN-GAME SETTINGS: OPTIONS (F10, or Back + Start, or OPTIONS in the
   briefing / deployment menus) -> RANDOMIZER >. The RANDOMIZER page has:
     RANDOMIZER          On / Off (Off = the normal game; TEAM SETUP opens again)
     SEED MODE           One seed for Round 1 and 2 / New seed every mission
     SEED                cross = a new random seed, left / right = -1 / +1
-    DIFFICULTY          Easy   = every pilot gets the ARMOR x2 upgrade
-                        Normal = no change
-                        Hard   = enemy squads have 1.5x HP
-                        Brutal = enemy squads have 2x HP
+    DIFFICULTY          Easy   = every pilot gets the ARMOR x2 upgrade;
+                                 no randomized enemy has a beam weapon
+                        Normal = 1 or 2 enemies a mission have beam weapons
+                        Hard   = enemy squads have 1.5x HP; beam weapons common
+                        Brutal = enemy squads have 2x HP; beam weapons common
+                        (a story squad the randomizer leaves alone keeps
+                        its own weapon, beam or not)
                         (Hard / Brutal: no ace-skill RX-78-2 or Char's
                         Zaku for your pilots either)
     YOUR LOADOUTS, YOUR SUPPLIES, SUPPLY CHOICES (0..20),
@@ -178,9 +186,10 @@ on, every main mission of ROUND 1 and ROUND 2 is randomized:
 
 QUALITY OF LIFE (OPTIONAL)
 --------------------------
-Not in the PS2 game. GRAPHICS OPTIONS (F10) -> QUALITY OF LIFE >. These
+Not in the PS2 game. OPTIONS (F10) -> QUALITY OF LIFE >. These
 work with the randomizer on or off and are saved in randomizer.ini.
-- MISSION SELECT: Off / Round 1 / Round 2, and START MISSION (1..13).
+- MISSION SELECT: one row, Off or any round and mission (left / right step
+  through them). Then choose NEW GAME on the title screen.
   When set, NEW GAME on the title screen starts at that round and mission
   instead of Mission 1. You play with the team a New Game has (the pilots
   and suits normally earned in earlier missions are not there unless the
@@ -255,6 +264,25 @@ squads share, the GUNTANKs, a mobile suit without a weapon, and switching a
 squad's side ("team"): in this game the side comes from the squad number.
 If the edits make a mission too big for the game's memory, it loads without
 them (the log says so). Edits apply on top of the randomizer's rolls.
+
+CHEATS (OPTIONAL, OFF BY DEFAULT)
+---------------------------------
+OPTIONS (F10) -> CHEATS >. They work with the randomizer on or off, take
+effect at once and are saved in randomizer.ini.
+  UNLIMITED AMMO   your squads never run out: rounds, magazines, cannon rounds and
+                   other limited squad commands
+  INFINITE HP      your squads take no damage
+  MASTER MENU      the scrolling TEAM SETUP lists: any mobile suit, weapon, shield,
+                   melee weapon and supply on any pilot, no supply limit. Down from
+                   WEAPONS is SHIELD, up from SUPPORT is PROXIMAL (melee). While it
+                   is on the randomizer leaves your pilots' loadouts alone (the
+                   enemies are still randomized).
+  UNLOCK ALL       every simulation and training program, the special squads and
+                   the movies. In a simulation any pilot can go out. It does not
+                   change your saves: turn it off and the game offers only what you
+                   have earned. Suits and equipment are MASTER MENU's. Turned on at
+                   the title or during a deployment, the movies or pilots appear
+                   the next time that screen opens.
 
 LOADOUTS ARE LOCKED (RANDOMIZER ON)
 -----------------------------------
